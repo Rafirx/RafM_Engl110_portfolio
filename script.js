@@ -13,8 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const N = pieces.length;
     const pad = (n) => String(n).padStart(2, '0');
 
-    const countWords = (paragraphs) =>
-        paragraphs.join(' ').split(/\s+/).filter(Boolean).length;
+    // A draft entry is a plain paragraph (string) or an object:
+    //   { heading, sub }  section heading (sub = optional goal statement)
+    //   { label, text }   labelled paragraph
+    //   { score }         a 1-5 score badge
+    //   { note }          a small note (e.g. "Next step: ...")
+    const entryText = (e) => (typeof e === 'string' ? e : (e.text || e.note || ''));
+
+    const countWords = (entries) =>
+        entries.map(entryText).join(' ').split(/\s+/).filter(Boolean).length;
 
     const readyDrafts = (p) => p.drafts.filter(d => !d.pending);
 
@@ -695,10 +702,45 @@ document.addEventListener('DOMContentLoaded', () => {
             paper.appendChild(h);
         }
 
-        d.paragraphs.forEach(text => {
-            const para = document.createElement('p');
-            para.textContent = text;
-            paper.appendChild(para);
+        d.paragraphs.forEach(entry => {
+            if (typeof entry === 'string') {
+                const para = document.createElement('p');
+                para.textContent = entry;
+                paper.appendChild(para);
+                return;
+            }
+
+            if (entry.heading) {
+                const h = document.createElement('h4');
+                h.className = 'reader-heading';
+                h.textContent = entry.heading;
+                paper.appendChild(h);
+                if (entry.sub) {
+                    const sub = document.createElement('p');
+                    sub.className = 'reader-goal';
+                    sub.textContent = entry.sub;
+                    paper.appendChild(sub);
+                }
+            } else if (entry.label) {
+                const label = document.createElement('div');
+                label.className = 'reader-label';
+                label.textContent = entry.label;
+                paper.appendChild(label);
+                const para = document.createElement('p');
+                para.className = 'no-indent';
+                para.textContent = entry.text;
+                paper.appendChild(para);
+            } else if (entry.score !== undefined) {
+                const badge = document.createElement('div');
+                badge.className = 'reader-score';
+                badge.innerHTML = `<span>MY SCORE</span><strong>${entry.score}</strong><span>/ 5</span>`;
+                paper.appendChild(badge);
+            } else if (entry.note) {
+                const note = document.createElement('p');
+                note.className = 'reader-note no-indent';
+                note.textContent = entry.note;
+                paper.appendChild(note);
+            }
         });
 
         const foot = document.createElement('div');
