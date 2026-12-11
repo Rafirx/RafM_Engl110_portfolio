@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rafiu Moynul - Freshman Composition portfolio. A narrative, a synthesis essay, a rhetorical summary, a multimodal translation presentation, and a self-assessment.">
+    <title>Rafiu Moynul // Freshman Composition Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Core Styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+    <!-- Custom Interactive Spotlight Cursor -->
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-glow" id="customCursorGlow"></div>
+
+    <!-- Core Dynamic Background Elements -->
+    <div class="bg-matrix-grid"></div>
+    <div class="bg-glow bg-glow-cyan"></div>
+    <div class="bg-glow bg-glow-magenta"></div>
+    <div class="bg-dots"></div>
+
+    <!-- Loader Screen -->
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader-content">
+            <div class="loader-dna">
+                <span style="--i:1;"></span>
+                <span style="--i:2;"></span>
+                <span style="--i:3;"></span>
+                <span style="--i:4;"></span>
+                <span style="--i:5;"></span>
+                <span style="--i:6;"></span>
+                <span style="--i:7;"></span>
+                <span style="--i:8;"></span>
+            </div>
+            <div class="loader-text">LOADING PORTFOLIO</div>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <div class="loader-percentage" id="loaderPercentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Main Viewport Layer -->
+    <main class="portfolio-container">
+
+        <!-- Left Pane: Information Hub -->
+        <section class="left-pane">
+            <div class="left-pane-content">
+
+                <!-- Brand Header -->
+                <header class="brand-header">
+                    <div class="brand-logo">
+                        <span class="logo-symbol">//</span>
+                        <span class="logo-text">RAFIU.WRITES</span>
+                    </div>
+                    <div class="system-status">
+                        <span class="status-dot"></span>
+                        <span class="status-label">FALL 2026</span>
+                        <span class="system-time" id="systemTime">12:00:00 UTC</span>
+                    </div>
+                </header>
+
+                <!-- Profile Section -->
+                <div class="profile-section">
+                    <h1 class="dev-name">Rafiu Moynul</h1>
+                    <h2 class="dev-title">Freshman Composition Portfolio</h2>
+                    <p class="dev-bio">
+                        My writing from Sonja Whipp’s Freshman Composition course: a narrative, a synthesis essay, a rhetorical summary, a multimodal translation project, and a self-assessment.
+                    </p>
+
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <span class="stat-val" id="statPieces">0</span>
+                            <span class="stat-lbl">Pieces</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val" id="statWords">0</span>
+                            <span class="stat-lbl">Words Added</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val" id="statEmbeds">0</span>
+                            <span class="stat-lbl">Presentation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav-matrix">
+                    <a href="#projects" class="nav-item active" data-target="projects">
+                        <span class="nav-num">01 //</span> <span class="nav-txt">PORTFOLIO PIECES</span>
+                    </a>
+                    <a href="#skills" class="nav-item" data-target="skills">
+                        <span class="nav-num">02 //</span> <span class="nav-txt">WRITING TOOLKIT</span>
+                    </a>
+                </nav>
+
+                <!-- Active Piece Details -->
+                <div class="decryptor-container" id="projects-panel">
+                    <div class="panel-header">
+                        <div class="panel-tag"><i class="fa-solid fa-feather-pointed"></i> PIECE DETAILS</div>
+                        <div class="panel-id" id="activeProjectIndex">PIECE // 01</div>
+                    </div>
+
+                    <div class="panel-body">
+                        <div class="project-details" id="projectDetails">
+                            <h3 class="proj-title" id="projTitle">WELCOME // PAGE</h3>
+                            <div class="proj-meta">
+                                <span class="proj-status" id="projStatus">REQUIRED</span>
+                                <span class="proj-latency" id="projLatency"><i class="fa-solid fa-file-lines"></i> Introduction</span>
+                            </div>
+
+                            <p class="proj-description" id="projDesc"></p>
+
+                            <div class="proj-specs">
+                                <div class="spec-card">
+                                    <div class="spec-label">TYPE</div>
+                                    <div class="spec-val" id="specType">WELCOME</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-label">DRAFTS ADDED</div>
+                                    <div class="spec-val" id="specDrafts">1/1</div>
+                                </div>
+                                <div class="spec-card">
+                                    <div class="spec-label">WORDS</div>
+                                    <div class="spec-val" id="specWords">0</div>
+                                </div>
+                            </div>
+
+                            <!-- Tabs Component -->
+                            <div class="proj-tabs">
+                                <div class="tab-headers">
+                                    <button class="tab-btn active" data-tab="about">ABOUT</button>
+                                    <button class="tab-btn" data-tab="skills">SKILLS</button>
+                                    <button class="tab-btn" data-tab="highlights">HIGHLIGHTS</button>
+                                </div>
+                                <div class="tab-contents">
+                                    <div class="tab-pane active" id="tab-about">
+                                        <p id="projAboutText"></p>
+                                    </div>
+                                    <div class="tab-pane" id="tab-skills">
+                                        <div class="tech-tags-list" id="projTechTags"></div>
+                                    </div>
+                                    <div class="tab-pane" id="tab-highlights">
+                                        <ul class="features-list" id="projFeatures"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons (built from the piece's drafts) -->
+                            <div class="proj-actions" id="projActions"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Writing Toolkit Panel -->
+                <div class="skills-container hide-panel" id="skills-panel">
+                    <div class="panel-header">
+                        <div class="panel-tag"><i class="fa-solid fa-cubes"></i> WRITING TOOLKIT</div>
+                        <div class="panel-id">SKILLS // MAP</div>
+                    </div>
+                    <div class="panel-body">
+                        <p class="skills-intro">Select a piece in the orbit and the skills it shows light up below.</p>
+
+                        <div class="skills-grid">
+                            <div class="skill-category">
+                                <h4><i class="fa-solid fa-magnifying-glass-chart"></i> ANALYSIS & ARGUMENT</h4>
+                                <div class="skill-chips">
+                                    <span class="skill-chip" data-skill="analysis">Rhetorical Analysis</span>
+                                    <span class="skill-chip" data-skill="synthesis">Synthesis</span>
+                                    <span class="skill-chip" data-skill="thesis">Thesis & Claims</span>
+                                    <span class="skill-chip" data-skill="sources">Source Integration</span>
+                                    <span class="skill-chip" data-skill="citation">In-text Citation</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h4><i class="fa-solid fa-pen-nib"></i> CRAFT & REVISION</h4>
+                                <div class="skill-chips">
+                                    <span class="skill-chip" data-skill="narrative">Narrative Writing</span>
+                                    <span class="skill-chip" data-skill="revision">Drafting & Revision</span>
+                                </div>
+                            </div>
+
+                            <div class="skill-category">
+                                <h4><i class="fa-solid fa-diagram-project"></i> MULTIMODAL & REFLECTION</h4>
+                                <div class="skill-chips">
+                                    <span class="skill-chip" data-skill="multimodal">Multimodal Design</span>
+                                    <span class="skill-chip" data-skill="publishing">Web Publishing</span>
+                                    <span class="skill-chip" data-skill="reflection">Reflection</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="pane-footer">
+                    <span class="footer-copy">© 2026 RAFIU MOYNUL</span>
+                    <div class="social-links">
+                        <a href="https://rafirx.github.io/Eng101presentation/" target="_blank" rel="noopener" title="The Bridge - Translation Game"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- Right Pane: 3D Visualization Arena -->
+        <section class="right-pane">
+            <div class="dna-container">
+                <canvas id="dnaCanvas"></canvas>
+            </div>
+
+            <!-- 3D Orbiting Cards (built from content.js) -->
+            <div class="orbit-stage-viewport">
+                <div class="orbit-stage-3d" id="orbitStage"></div>
+            </div>
+
+            <!-- Scroll Navigation Indicators (built from content.js) -->
+            <div class="scroll-navigation" id="scrollNav"></div>
+
+            <div class="dna-rotation-hint">
+                <span class="hint-text">SCROLL TO ORBIT THE PIECES</span>
+                <i class="fa-solid fa-chevron-down hint-arrow"></i>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Reader: opens a full piece (or the embedded presentation) -->
+    <div class="reader" id="reader" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+        <div class="reader-shell">
+            <header class="reader-bar">
+                <div class="reader-bar-left">
+                    <span class="reader-tag" id="readerTag"></span>
+                    <h2 class="reader-title" id="readerTitle"></h2>
+                </div>
+                <div class="reader-draft-tabs" id="readerTabs"></div>
+                <div class="reader-bar-right">
+                    <a class="reader-link" id="readerExternal" href="#" target="_blank" rel="noopener" hidden>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN IN NEW TAB
+                    </a>
+                    <button class="reader-close" id="readerClose" type="button" aria-label="Close reader">
+                        <i class="fa-solid fa-xmark"></i> CLOSE
+                    </button>
+                </div>
+            </header>
+            <div class="reader-body" id="readerBody"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Depth Spacer (normal scrolling drives the orbit) -->
+    <div class="scroll-depth-spacer"></div>
+
+    <!-- Content first, then logic -->
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+</body>
+</html> 
